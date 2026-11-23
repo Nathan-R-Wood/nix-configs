@@ -10,6 +10,7 @@
         remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
         # dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
     };
+  
     networking.firewall = {
         enable = true;
         allowedTCPPorts = [ 27040 ]; # Local game transfer
@@ -19,5 +20,6 @@
     };
     environment.systemPackages = with pkgs; [
         protonup-qt
+        heroic
     ];
 }

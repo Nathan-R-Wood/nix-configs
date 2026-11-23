@@ -60,7 +60,6 @@
    libinput
    kdePackages.plasma-thunderbolt
    kdePackages.frameworkintegration
-   linuxPackages_latest.nvidia_x11
   ];
 
   services.hardware.bolt.enable = true;
@@ -71,21 +70,27 @@
     enable = true;
     enable32Bit = true;
   };
-  services.xserver.videoDrivers = [ "amdgpu" ];
+  services.xserver.videoDrivers = [ "amdgpu" "nvidia" ];
   hardware.amdgpu.initrd.enable = true;
   
-  hardware.nvidia-container-toolkit.enable = true;
-  hardware.nvidia-container-toolkit.suppressNvidiaDriverAssertion = true; # Let's the nvidia container toolkit stay enabled since the nvidia driver is installed, but just not enabled on boot.
-    
+  #hardware.nvidia-container-toolkit.enable = true;
+  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+    version = "620.70.06";
+    sha256_64bit = "sha256-KRGOOr0IwHVZvMo9nHYjjQOUkK8DYqLlvPy+cgSv1LE=";
+    sha256_aarch64 = "sha256-P6ZaknHg3eKk5YxJZcOIhaAqOkKszcsm/IF0EGB/PgM=";
+    openSha256 = "sha256-dV8vzniUl3UJoG2Q3KdoUJigLRuQeTniUfB670gb1Mw=";
+    settingsSha256 = "sha256-CFBRmXFJ9eAf5BRlHMBolahz1Pshr9giI7zcZC29oZ8=";
+    persistencedSha256 = "sha256-FpGzhArrvR1nEt8lKDzNEnbvHvGP36gL1dINvpDAkpA=";
+  };
+
   hardware.nvidia = {
     modesetting.enable = false;
     powerManagement.enable = false;
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
     open = true;
     prime = {
       offload.enable = true; #Offload rendering jobs to nvidia gpu
       allowExternalGpu = true;
-      reverseSync.enable = true; # Does not use the nvidia gpu for rendering, but does use it's display ports
+      #reverseSync.enable = true; # Does not use the nvidia gpu for rendering, but does use it's display ports
       offload.enableOffloadCmd = true; # Script to offload a program to the nvidia gpu nvidia-offload %command%
       reverseSync.setupCommands.enable = true; # Should let the dsiplay manager control nvidia gpu outputs
       nvidiaBusId = "PCI:@0:5:0:0";
