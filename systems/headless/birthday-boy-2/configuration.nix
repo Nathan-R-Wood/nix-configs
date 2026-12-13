@@ -9,14 +9,14 @@
     uboot.enable = true;
   };
   
-  #boot = {
-  #  kernelPackages = pkgs.linuxPackages_latest;
-  #  initrd.availableKernelModules = [ "xhci_pci" "usbhid" "usb_storage" ];
-  #  loader = {
-  #    grub.enable = false;
-  #    generic-extlinux-compatible.enable = true;
-  #  };
-  #};
+  boot = {
+    kernelPackages = pkgs.linuxPackages_latest;
+    initrd.availableKernelModules = [ "xhci_pci" "usbhid" "usb_storage" ];
+    loader = {
+      grub.enable = false;
+      generic-extlinux-compatible.enable = true;
+    };
+  };
 
   boot.kernelParams = [
     "pcie_port_pm=off" # Disable PCIe port power management
