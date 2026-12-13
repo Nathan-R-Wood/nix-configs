@@ -1,19 +1,28 @@
-{ config, nixos-raspberrypi, lib, ... }: {
+{ config, pkgs, lib, ... }: {
 
   imports = [ # Include the results of the hardware scan.
     ./birthday-boy-2.nix
   ];
-  boot.loader.raspberry-pi.bootloader = lib.mkForce "kernel";
-    system.nixos.tags = let
-      cfg = config.boot.loader.raspberry-pi;
-    in [
-      "raspberry-pi-${cfg.variant}"
-      cfg.bootloader
-      config.boot.kernelPackages.kernel.version
-    ];
 
-    boot.kernelPackages = nixos-raspberrypi.linuxPackages_latest;
-    
+  boot = {
+    kernelPackages = pkgs.linuxPackages_latest;
+    initrd.availableKernelModules = [ "xhci_pci" "usbhid" "usb_storage" ];
+    loader = {
+      grub.enable = false;
+      generic-extlinux-compatible.enable = true;
+    };
+  };
+
+  boot.kernelParams = [
+    "pcie_port_pm=off" # Disable PCIe port power management
+    "igc.eee_enable=0" # Disable Energy Efficient Ethernet
+  ];
+
+  environment.systemPackages = with pkgs; [
+    libraspberrypi
+    raspberrypi-eeprom
+  ];
+  
   networking.hostName = "Birthday-boy-2"; # Define your hostname.
 
   # Enable networking

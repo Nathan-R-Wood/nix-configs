@@ -7,7 +7,6 @@
         nixpkgs-master.url = "github:nixos/nixpkgs/master";
         home-manager.url = "github:nix-community/home-manager/release-26.11";
         home-manager.inputs.nixpkgs.follows = "nixpkgs";
-        nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
     };
     
    # If you yourself aren't part of what contributes to the output is this even reality?
@@ -159,19 +158,13 @@
                 ];
             };
 
-            Birthday-boy-2 = nixos-raspberrypi.lib.nixosSystem rec {
+            Birthday-boy-2 = nixpkgs.lib.nixosSystem rec {
                 system = "aarch64-linux";
                 specialArgs = inputs;
                 modules = [
                     home-manager.nixosModules.home-manager {
                         home-manager.useGlobalPkgs = true;
                         home-manager.users.allthebeans = import ./modules/home.nix;
-                    }
-                    {
-                      imports = with nixos-raspberrypi.nixosModules; [
-                        raspberry-pi-5.base
-                        raspberry-pi-5.page-size-16k
-                      ];
                     }
                     ./systems/headless/birthday-boy-2/configuration.nix
                     ./modules/utilities.nix
@@ -182,14 +175,14 @@
                 ];
             };
             
-            Iso = nixpkgs.lib.nixosSystem {
-                system = "x86_64-linux";
-                modules = [
-                    ({pkgs, config, lib, ...}: {services.openssh.settings.PermitRootLogin = lib.mkForce "no";})
-                    ./modules/utilities.nix
-                    ./modules/users/allthebeans.nix
-                ];
-            };
+            #Iso = nixpkgs.lib.nixosSystem {
+            #    system = "x86_64-linux";
+            #    modules = [
+            #        ({pkgs, config, lib, ...}: {services.openssh.settings.PermitRootLogin = lib.mkForce "no";})
+            #        ./modules/utilities.nix
+            #        ./modules/users/allthebeans.nix
+            #    ];
+            #};
         };
     };
 }
