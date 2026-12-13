@@ -4,6 +4,11 @@
     ./birthday-boy-2.nix
   ];
 
+  hardware.raspberry-pi.firmware = {
+    enable = true;
+    uboot.enable = true;
+  };
+  
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
     initrd.availableKernelModules = [ "xhci_pci" "usbhid" "usb_storage" ];

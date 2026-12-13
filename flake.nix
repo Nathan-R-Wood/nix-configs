@@ -7,6 +7,8 @@
         nixpkgs-master.url = "github:nixos/nixpkgs/master";
         home-manager.url = "github:nix-community/home-manager/release-26.11";
         home-manager.inputs.nixpkgs.follows = "nixpkgs";
+        nixos-hardware.url = "github:NixOS/nixos-hardware";
+        nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
     };
     
    # If you yourself aren't part of what contributes to the output is this even reality?
@@ -162,6 +164,7 @@
                 system = "aarch64-linux";
                 specialArgs = inputs;
                 modules = [
+                    nixos-hardware.nixosModules.raspberry-pi-5
                     home-manager.nixosModules.home-manager {
                         home-manager.useGlobalPkgs = true;
                         home-manager.users.allthebeans = import ./modules/home.nix;
