@@ -54,7 +54,8 @@
     settings.PermitRootLogin = "no";
     settings.KbdInteractiveAuthentication = false;
     settings.UsePAM = true;
-    extraConfig = "AllowAgentForwarding yes";
+    extraConfig = "AllowAgentForwarding yes
+                   StreamLocalBindUnlink yes";
     ports = [22];
   };
 
