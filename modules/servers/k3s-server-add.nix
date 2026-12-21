@@ -6,7 +6,7 @@
     tokenFile = "/home/allthebeans/.k3s-token";
     serverAddr = "https://blaidd.lan:6443";
     extraFlags = [
-      "--tls-san blaidd.lan:6443"
+      "--tls-san blaidd.lan"
       "--flannel-backend=wireguard-native"
     ];
   };

@@ -5,7 +5,7 @@
     role = "server";
     clusterInit = true;
     extraFlags = [
-      "--tls-san https://blaidd.lan:6443"
+      "--tls-san blaidd.lan"
       "--flannel-backend=wireguard-native"
     ];
   };
